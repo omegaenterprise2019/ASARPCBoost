@@ -1,35 +1,44 @@
-# RingerPCBoost
-# Ringer Studio
-
-**Ringer Studio v5.1 PRO** is an all-in-one, bloat-free Windows PC Gaming Audit, Optimization, and Diagnostics suite engineered for maximum FPS, low input latency, and consistent system stability. Backed by built-in **OS-Guard** protection, it adapts safely across **Windows 7 through Windows 11**.
-
-## Key Features
-
-### Manual A-to-Z Deep Audit
-Run a complete, hands-on diagnostic scan with full **Start, Stop, and Restart** controls and clean **HTML report export**. Every audit checks:
-- **Hardware and Configuration:** Core hardware specs, BIOS version, RAM XMP profiles, GPU VRAM, monitor refresh rate (Hz), and SSD health status.
-- **Crash and Stability Logs:** Deep inspection of 7-day system crash logs covering WHEA hardware errors, NVMe drive faults, and GPU failures.
-- **Network and Drivers:** Real-time live ping and jitter testing combined with automatic detection of missing or outdated drivers.
-
-### Gaming Tweaks and Core Runtimes
-Apply **16 proven gaming optimizations** engineered for competitive smoothness without background clutter:
-- **System and Power:** Ultimate Performance power plan, Windows Game Mode, MMCSS priority tuning, plus targeted PCIe and USB power optimizations.
-- **Graphics and Input:** MPO configuration, Hardware-Accelerated GPU Scheduling (HAGS), and Raw Mouse Input tuning for crisp responsiveness.
-- **Essential Runtimes:** Clean deployment of strictly necessary Microsoft gaming runtimes only, guaranteeing zero bloatware or unwanted apps.
-
-### Official Drivers and Quick Pro Tools
-Keep your gaming rig updated and responsive using trusted utilities in one interface:
-- **1-Click WHQL Driver Search:** Instant search powered by direct Microsoft Update Catalog and official hardware vendor links.
-- **Quick Repair Tools:** Built-in Flush DNS, Full Network Reset, Live Graphics Driver Reset, Shader Cache Cleaner, and fast PC Restart.
-
-## 100% Safe and Reversible
-
-Every modification prioritizes complete transparency and user control:
-- **Mandatory System Restore Point:** Automatically created before any system edit occurs.
-- **Strict Permission Prompts:** Clear Yes or No confirmation prompts before executing every single tweak.
-- **Permanent Dual-Backup Vault:** Effortlessly undo any individual tweak or restore your entire system to default settings in one click anytime.
-
-## Compatibility and Credits
-
-- **Supported Systems:** Windows 7, Windows 8, Windows 8.1, Windows 10, and Windows 11 with OS-Guard.
-- **Credits:** Created by **Ringer Studio** featuring **Aaditya, Siddharth, and Ruke**.
+Ringer Studio feat. Aaditya, Siddharth and Ruke (v5.2 PRO)
+Ringer Studio is an all-in-one, bloat-free standalone Windows desktop application (Dark Mode UI) for PC Gaming Audit, Optimization, and Diagnostics. Built for maximum FPS, low input latency, and long-term system stability, it supports Windows 7 SP1 through Windows 11 with an automatic OS-Guard engine—requiring no installation or external files.
+Key Features
+100% Read-Only Deep System Audit (Manual Control): Run a 9-stage hardware, BIOS, driver, storage, crash log, network, and gaming configuration scan on demand with Start, Stop, and Restart controls, plus one-click Dark-Mode HTML report export.
+Multi-Windows OS-Guard: Automatically detects your exact Windows version, build number, and architecture (`x64`/`x86`) to block incompatible tweaks or runtimes on older OS versions.
+Zero-Bloat Core Gaming Runtimes: Verifies and installs only the 5 essential Microsoft gaming runtimes (`Visual C++ x64/x86`, `DirectX Legacy DLLs`, `.NET 8+ Desktop Runtime`, and `Edge WebView2`) using exact registry and DLL verification to prevent false warnings on rescans.
+16 Proven Gaming & OS Tweaks: Covers Ultimate Performance Power Plan, Raw Mouse Input, Game Mode, HAGS, MPO (`OverlayTestMode=5`), Windowed Games Optimization, Game DVR, PCIe ASPM, USB Selective Suspend, CPU Max State, Native TSC Timer (HPET), Network Throttling, MMCSS High Priority, Fast Startup, Hibernation, and Cross-Device Resume policy.
+Official WHQL Driver Center: Scans Device Manager for missing or errored devices, extracts exact PCI/USB Hardware IDs (`VEN_xxxx&DEV_xxxx`), installs digitally signed drivers via Microsoft's Windows Update API, and provides direct Microsoft Update Catalog and official vendor links.
+Basic & Pro Engineer Tools: One-click Flush DNS, Full Network Stack Reset (`Winsock + TCP/IP + DHCP`), Live Graphics Driver Reset (`Win + Ctrl + Shift + B`), Temp/DirectX/NVIDIA Shader Cache Cleaner, Explorer Restart, DISM/SFC checks, Top 10 RAM Inspector, and clean PC Restart.
+Mandatory Safety & Permanent Rollback: Requires a Windows System Restore Point before any modification, enforces explicit Yes/No permission dialogs for every action, and stores exact pre-tool values in a dual-saved vault so any change can be reverted—even months later.
+How Ringer Studio Works
+Instant Launch & OS-Guard Check
+Opens directly into a dark-mode 7-tab desktop dashboard and automatically detects your Windows version (`Win7`–`Win11`), build number, and system architecture so only compatible tweaks and runtimes are enabled.
+Manual Startup & Persistent State Tracking
+No scan runs automatically on startup. The app loads your saved local vault so previously applied tweaks and installed runtimes stay accurately tracked across restarts and shutdowns.
+9-Stage Manual Deep System Audit
+Clicking Start Scan executes a 100% read-only audit across 9 stages:
+Stage 1: OS profile and compatibility guard status
+Stage 2: CPU, motherboard/BIOS, RAM channel/XMP speed, 64-bit GPU VRAM, driver age, Secure Boot, TPM 2.0, and VBS/HVCI
+Stage 3: Device Manager deep scan for missing or errored PnP drivers
+Stage 4: Audit of all 16 gaming, power, and latency settings
+Stage 5: Active monitor resolution and refresh rate vs. maximum supported Hz
+Stage 6: SSD/NVMe SMART health, temperatures, wear, free space, and 7-day Event Viewer crash logs (`stornvme`, `WHEA-Logger`, `nvlddmkm`/`amdkmdag`, `Kernel-Power 41`)
+Stage 7: Ethernet/Wi-Fi link speed and live ping, jitter, and packet loss
+Stage 8: Running processes, idle RAM usage, top memory consumers, background bloat, startup items, and pending reboots
+Stage 9: Exact registry and DLL verification of the 5 core Microsoft gaming runtimes
+You can pause/stop or restart the scan anytime, and export the full Dark-Mode HTML report directly to your Desktop.
+Mandatory Step 0 System Restore Point Gate
+Before any modifying action (applying/reverting a tweak, installing/uninstalling a runtime, installing drivers, running maintenance resets, or Reset All), the app requires creating a Windows System Restore Point. Selecting NO blocks the edit completely.
+Permanent Dual-Vault Backup & Full Rollback
+Every pre-tool value (registry keys, original Power Plan GUID, BCD timer, and hibernation state) is automatically saved in two redundant vaults along with raw `.reg` snapshots:
+Primary Vault: `C:\ProgramData\Ringer_Studio\vault_v5.json`
+Mirror Vault: `%LOCALAPPDATA%\Ringer_Studio\vault_v5_mirror.json`
+Registry Snapshots: `C:\ProgramData\Ringer_Studio\reg_backups\`
+You can individually undo any tweak or use Reset All to Default Values anytime—even months later.
+Requirements
+OS: Windows 7 SP1, Windows 8 / 8.1, Windows 10, or Windows 11 (`x64` / `x86`)
+Privileges: Administrator rights (automatically requested on launch)
+How to Run
+Download `Ringer_Studio.exe`.
+Double-click `Ringer_Studio.exe` to run directly—no installation or extra files required.
+Click Yes when the Administrator (UAC) prompt appears.
+Credits
+Developed by Ringer Studio — feat. Aaditya, Siddharth, and Ruke.
